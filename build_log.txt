@@ -1,0 +1,46 @@
+test.cpp: In function ‘void testHotDataAccess()’:
+test.cpp:73:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::array<Cache::CachePolicy<int, std::__cxx11::basic_string<char> >*, 4>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   73 |     for (int i = 0; i < caches.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~
+test.cpp: In function ‘void testLoopPattern()’:
+test.cpp:126:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::array<Cache::CachePolicy<int, std::__cxx11::basic_string<char> >*, 4>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  126 |     for (int i = 0; i < caches.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~
+test.cpp: In function ‘void testWorkLoadShift()’:
+test.cpp:189:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::array<Cache::CachePolicy<int, std::__cxx11::basic_string<char> >*, 4>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  189 |     for (int i = 0; i < caches.size(); ++i) {
+      |                     ~~^~~~~~~~~~~~~~~
+test.cpp:213:39: warning: comparison of integer expressions of different signedness: ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>::result_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  213 |             bool isPut = (gen() % 100 < putProbability);
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+In file included from test.cpp:9:
+lru.h: In instantiation of ‘void Cache::LruKCache<Key, Value>::put(Key, Value) [with Key = int; Value = std::__cxx11::basic_string<char>]’:
+lru.h:216:10:   required from here
+lru.h:232:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  232 |         if (historyCount >= k_){
+      |             ~~~~~~~~~~~~~^~~~~
+lru.h: In instantiation of ‘Value Cache::LruKCache<Key, Value>::get(Key) [with Key = int; Value = std::__cxx11::basic_string<char>]’:
+lru.h:186:11:   required from here
+lru.h:199:26: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  199 |         if (historyCount >= k_){
+      |             ~~~~~~~~~~~~~^~~~~
+lru.h: In instantiation of ‘void Cache::LruCache<Key, Value>::addNewNode(const Key&, const Value&) [with Key = int; Value = long unsigned int]’:
+lru.h:74:9:   required from ‘void Cache::LruCache<Key, Value>::put(Key, Value) [with Key = int; Value = long unsigned int]’
+lru.h:62:10:   required from here
+lru.h:126:29: warning: comparison of integer expressions of different signedness: ‘std::unordered_map<int, std::shared_ptr<Cache::LruNode<int, long unsigned int> >, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<const int, std::shared_ptr<Cache::LruNode<int, long unsigned int> > > > >::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  126 |         if (nodeMap_.size() >= capacity_)
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from test.cpp:10:
+lfu.h: In instantiation of ‘void Cache::LfuCache<Key, Value>::putInternal(Key, Value) [with Key = int; Value = std::__cxx11::basic_string<char>]’:
+lfu.h:110:9:   required from ‘void Cache::LfuCache<Key, Value>::put(Key, Value) [with Key = int; Value = std::__cxx11::basic_string<char>]’
+lfu.h:97:10:   required from here
+lfu.h:180:25: warning: comparison of integer expressions of different signedness: ‘std::unordered_map<int, std::shared_ptr<Cache::FreqList<int, std::__cxx11::basic_string<char> >::Node>, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<const int, std::shared_ptr<Cache::FreqList<int, std::__cxx11::basic_string<char> >::Node> > > >::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  180 |     if (nodeMap_.size() == capacity_)
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from test.cpp:9:
+lru.h: In instantiation of ‘void Cache::LruCache<Key, Value>::addNewNode(const Key&, const Value&) [with Key = int; Value = std::__cxx11::basic_string<char>]’:
+lru.h:74:9:   required from ‘void Cache::LruCache<Key, Value>::put(Key, Value) [with Key = int; Value = std::__cxx11::basic_string<char>]’
+lru.h:62:10:   required from here
+lru.h:126:29: warning: comparison of integer expressions of different signedness: ‘std::unordered_map<int, std::shared_ptr<Cache::LruNode<int, std::__cxx11::basic_string<char> > >, std::hash<int>, std::equal_to<int>, std::allocator<std::pair<const int, std::shared_ptr<Cache::LruNode<int, std::__cxx11::basic_string<char> > > > > >::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  126 |         if (nodeMap_.size() >= capacity_)
+      |             ~~~~~~~~~~~~~~~~^~~~~~~~~~~~
